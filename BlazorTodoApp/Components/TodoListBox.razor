@@ -1,0 +1,28 @@
+﻿<ul class="mt-3">
+    @foreach(var todo in TodoList) 
+    {
+        <li class="todo-item d-flex align-items-center gap-2">
+            <input type="checkbox" checked="@todo.IsDone" @onchange="e => OnDoneChanged.InvokeAsync((todo, (bool)e.Value!))" />
+
+            <span class="@(todo.IsDone ? "text-decoration-line-through" : "")">@todo.Text</span>
+
+            <span class="ms-auto todo-actions">
+                <button type="button"
+                        class="btn btn-link p-0 todo-action"
+                        @onclick="() => OnEdit.InvokeAsync(todo)"
+                        aria-label="Todo bearbeiten"
+                        title="Bearbeiten">
+                    ✏️
+                </button>
+
+                <button type="button"
+                        class="btn btn-link p-0 ms-2 todo-action"
+                        @onclick="() => OnDelete.InvokeAsync(todo)"
+                        aria-label="Todo löschen"
+                        title="Löschen">
+                    🗑️
+                </button>
+            </span>
+        </li>
+    }
+</ul>

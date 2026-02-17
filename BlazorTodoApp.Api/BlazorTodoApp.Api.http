@@ -1,0 +1,6 @@
+@BlazorTodoApp.Api_HostAddress = http://localhost:5193
+
+GET {{BlazorTodoApp.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
